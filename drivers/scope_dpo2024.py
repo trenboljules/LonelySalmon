@@ -232,7 +232,7 @@ class CrowScope:
         return voltage
 
 
-    def get_channel_data(self, channel, data_format, number_of_bytes: int):
+    def get_channel_data(self, channel, data_format = "ascii", number_of_bytes: int = 2, save = True):
 
         self.set_wave_form("ASCII")
         self.set_data_resolution(True)
@@ -254,6 +254,9 @@ class CrowScope:
         voltage = self.convert_adc2volts(adc_data)
 
         print("Actual received points:", len(voltage))
+
+        if save:
+            np.save("data/voltage_data.npy", voltage)
 
         plt.plot(voltage)
         plt.show()

@@ -87,12 +87,23 @@ cavity1_delta_freqtime_GHz = np.abs(np.diff(cavity1_freqtime_GHz))
 cavity1_freqtime_mean = np.mean(cavity1_delta_freqtime_GHz)
 cavity1_freqtime_std = np.std(cavity1_delta_freqtime_GHz)
 
-print(cavity1_freqtime_mean)
-print(cavity1_freqtime_std)
-print("relative error:", cavity1_freqtime_std/cavity1_freqtime_mean)
+
+cavity2data = datajson["cavity2"]
+cavity2_freqtime_conc_wavelength_nm = np.array(cavity2data["freq_time_conversion_wavelengths_nm"])
+cavity2_freqtime_GHz = c / (cavity2_freqtime_conc_wavelength_nm * 1e-9) / 1e9
+cavity2_delta_freqtime_GHz = np.abs(np.diff(cavity2_freqtime_GHz))
+
+cavity2_freqtime_mean = np.mean(cavity2_delta_freqtime_GHz)
+cavity2_freqtime_std = np.std(cavity2_delta_freqtime_GHz)
+
+#print(cavity1_freqtime_mean)
+#print(cavity1_freqtime_std)
+#print("relative error:", cavity1_freqtime_std/cavity1_freqtime_mean)
 
 delta_t = 0.05 #s 
 
-alpha = cavity1_freqtime_mean / delta_t
+alpha1 = cavity1_freqtime_mean / delta_t
+alpha2 = cavity2_freqtime_mean / delta_t
 
-print(alpha)
+print(alpha1)
+print(alpha2)
